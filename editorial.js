@@ -6,6 +6,20 @@
   const buttons = [...document.querySelectorAll('[data-teaser]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const dialog = document.getElementById('video-dialog');
+  const hero = video.closest('.hero-videos');
+  const enlargeButtons = hero.querySelectorAll('[data-enlarge]');
+  function setPrimary(key) {
+    hero.dataset.primary = key;
+    enlargeButtons.forEach(button => { button.hidden = button.dataset.enlarge === key; });
+  }
+  setPrimary('planning');
+  enlargeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      setPrimary(button.dataset.enlarge);
+      document.getElementById(button.getAttribute('aria-controls')).focus({ preventScroll: true });
+    });
+  });
+
   const clips = {
     overview: { name: 'nfwm-flappy-plan-view-2', title: 'NFWM planning teaser: gameplay and predicted observations under the current plan', loop: true,
       caption: 'Left: gameplay with candidate paths drawn using simulator physics. Right: NFWM predictions 5–40 frames ahead for the selected plan. Execute one action, observe, and replan.' },

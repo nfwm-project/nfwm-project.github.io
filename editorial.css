@@ -440,13 +440,23 @@ p { line-height: 1.65; }
 .hero-showcase .hero-tldr { max-width: none; margin: 0 0 28px; font-size: 1.25rem; line-height: 1.5; }
 /* Both recordings are visible together; their controls act on separate players. */
 .hero-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); align-items: start; }
+.hero-videos[data-primary='planning'] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.hero-videos[data-primary='film'] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .hero-videos > figure { min-width: 0; margin: 0; scroll-margin-top: 94px; }
+.hero-videos .teaser-stage, .project-film-stage { position: relative; }
 .hero-videos .teaser-stage video { display: block; }
+.hero-enlarge { position: absolute; inset: 0 0 48px; width: 100%; display: flex; justify-content: flex-end; align-items: flex-start; padding: 8px; border: 0; border-radius: 9px 9px 0 0; color: white; background: transparent; cursor: zoom-in; }
+.hero-enlarge[hidden] { display: none; }
+.hero-enlarge span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 5px; background: #222a30e8; font: 500 .8125rem/1.3 var(--display); }
+.hero-enlarge svg { width: 14px; height: 14px; }
+.hero-enlarge:focus-visible { outline: 3px solid var(--coral); outline-offset: -4px; }
 .project-film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .project-film figcaption { display: flex; align-items: baseline; gap: 12px; margin: 16px 0 0; font-size: 1rem; }
 .project-film figcaption span { color: var(--muted); font: .875rem var(--mono); }
 @media (max-width: 760px) {
-  .hero-videos { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .hero-videos, .hero-videos[data-primary] { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .hero-videos[data-primary='planning'] .project-film-stage,
+  .hero-videos[data-primary='film'] .teaser-stage { width: min(70%, 22rem); }
 }
 .hero-meta { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; align-items: start; margin: 0 0 24px; }
 .hero-byline { min-width: 0; }
