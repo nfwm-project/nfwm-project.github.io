@@ -539,8 +539,11 @@ button { cursor: pointer; }
 .architecture-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); }
 .architecture-panel { min-width: 0; padding: clamp(14px, 2vw, 24px); background: var(--panel); text-align: center; }
 .architecture-panel h3 { margin: 0 0 14px; font-size: 1.375rem; font-weight: 600; line-height: 1.25; }
-.architecture-panel a { display: block; width: min(100%, 425px); margin-inline: auto; }
+.architecture-panel a { display: block; width: min(100%, 425px); margin-inline: auto; overflow: hidden; }
 .architecture-panel img { display: block; width: 100%; height: auto; }
+/* Center the drawn panels inside the 1368px paper crops. Only blank margins are clipped. */
+.architecture-panel .lewm-diagram { transform: translateX(calc(100% * 66 / 1368)); }
+.architecture-panel .nfwm-diagram { transform: translateX(calc(100% * -4 / 1368)); }
 .architecture-comparison figcaption { border-top: 1px solid var(--line); color: var(--muted); padding: 15px 20px; font-size: var(--text-note); line-height: 1.65; }
 .architecture-comparison figcaption a { color: var(--coral); white-space: nowrap; }
 .boxing-feature { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line); }
