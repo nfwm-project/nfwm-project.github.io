@@ -269,7 +269,7 @@ p { line-height: 1.65; }
 .goal-protocol-details .details-body { max-width: 760px; margin: 0; }
 .method-construction-details .equation { font-size: 16px; }
 .equation[tabindex]:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
-.method-architecture-details .architecture-comparison { margin: 12px 0 0; }
+.method-section > .wrap > .architecture-comparison { margin-bottom: 28px; }
 .total-objective { border-radius: 8px; background: var(--bg2); box-shadow: none; }
 .total-objective .objective-title { font-size: 15px; font-weight: 500; }
 .analysis-row { grid-template-columns: .85fr 1.15fr; gap: 34px; }
