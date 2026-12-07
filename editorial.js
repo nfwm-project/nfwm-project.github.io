@@ -1,4 +1,4 @@
-/* Recorded Flappy media and article navigation. No live inference. */
+/* The project film, recorded experiments, and article navigation. */
 (() => {
   const video = document.getElementById('flappy-teaser-video');
   if (!video) return;
@@ -64,7 +64,7 @@
   if (dialog) new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ['open'] });
   if ('IntersectionObserver' in window) {
     const manual = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) entry.target.pause(); }), { threshold: .05 });
-    document.querySelectorAll('.media-slot-ready video').forEach(element => manual.observe(element));
+    document.querySelectorAll('#project-film-player, .media-slot-ready video').forEach(element => manual.observe(element));
   }
 
   const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];

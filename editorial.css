@@ -438,9 +438,11 @@ p { line-height: 1.65; }
 .hero-showcase h1 { font-size: clamp(2.125rem,3.8vw,3.625rem); line-height: 1.1; margin: 0 0 16px; }
 .hero-showcase h1 .title-highlight::before { content: none; }
 .hero-showcase .hero-tldr { max-width: none; margin: 0 0 28px; font-size: 1.25rem; line-height: 1.5; }
-.hero-showcase .teaser-stage[data-view='overview'] video,
-.hero-showcase .teaser-stage[data-view='comparison'] video { max-height: none; aspect-ratio: 16/9; }
-.hero-showcase .flappy-teaser figcaption { max-width: 1080px; }
+.project-film { max-width: 1080px; margin: 0 auto; scroll-margin-top: 94px; }
+.project-film figcaption { display: flex; align-items: baseline; gap: 12px; margin: 12px 0 0; font-size: 1rem; }
+.project-film figcaption span { color: var(--muted); font: .875rem var(--mono); }
+.project-film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.case-details .flappy-teaser { margin-bottom: 28px; }
 .hero-meta { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; align-items: start; margin: 0 0 24px; }
 .hero-byline { min-width: 0; }
 .hero-meta .paper-authors { padding: 0; border: 0; }
