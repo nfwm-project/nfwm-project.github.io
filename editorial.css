@@ -282,7 +282,13 @@ p { line-height: 1.65; }
 .closing { margin-top: 20px; border-top: 1px solid var(--line); padding: 38px 0 48px; }
 .closing h2 { font-weight: 400; font-size: 29px; line-height: 1.15; }
 .footer { background: var(--bg2); border-top: 1px solid var(--line); }
-.footer-inner { font-size: 14px; min-height: 80px; }
+.footer-inner { font-size: 14px; min-height: 80px; flex-wrap: wrap; padding-block: 16px; }
+.footer-projects { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer-projects a { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 540px) {
+  .footer-inner { row-gap: 12px; }
+  .footer-projects { order: 1; width: 100%; }
+}
 .video-dialog { border-radius: 10px; }
 @media (min-width: 1600px) { .research-layout { grid-template-columns: 190px minmax(0,1fr); gap: 64px; } }
 @media (max-width: 1170px) {
